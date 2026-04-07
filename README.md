@@ -8,8 +8,6 @@ In 1982, Jobs envisioned a tiny man who would randomly appear in Macintosh menus
 
 Mr. Macintosh runs silently in the menu bar. After enough clicks in the menu bar, a small animated figure slides in, waves at you, winks, then disappears.
 
-![Mr. Macintosh waving](screenshot.png)
-
 ## Requirements
 
 - macOS 13 or later
