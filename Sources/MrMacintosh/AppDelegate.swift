@@ -53,10 +53,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         statusItem.menu = menu
 
-        // Restore hidden state — but if ⌥ Option is held at launch, force-show and reset
-        if NSEvent.modifierFlags.contains(.option) {
-            UserDefaults.standard.set(false, forKey: iconHiddenKey)
-        } else if UserDefaults.standard.bool(forKey: iconHiddenKey) {
+        if UserDefaults.standard.bool(forKey: iconHiddenKey) {
             statusItem.isVisible = false
         }
     }
@@ -69,7 +66,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if nowHidden {
             let alert = NSAlert()
             alert.messageText = "Menu bar icon hidden"
-            alert.informativeText = "Mr. Macintosh will still appear randomly.\n\nTo restore the icon, re-launch the app while holding ⌥ Option."
+            alert.informativeText = "Mr. Macintosh will still appear randomly.\n\nTo restore the icon, double-click the app while it's already running."
             alert.alertStyle = .informational
             alert.addButton(withTitle: "Got it")
             alert.runModal()
@@ -125,6 +122,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.show { [weak self] in
             self?.activeWindow = nil
         }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        // User double-clicked the app while it was already running — restore the icon
+        statusItem.isVisible = true
+        UserDefaults.standard.set(false, forKey: iconHiddenKey)
+        return true
     }
 
     @objc private func quit() {
